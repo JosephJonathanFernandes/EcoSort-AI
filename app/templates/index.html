@@ -14,9 +14,9 @@
 <div class="row mb-4">
     <!-- Eco-Points Card -->
     <div class="col-md-4 mb-4">
-        <div class="stats-card primary eco-container">
+        <div class="stats-card primary eco-container pulse-glow">
             <div class="text-center">
-                <div class="icon">
+                <div class="icon float-animation">
                     <i class="fas fa-leaf"></i>
                 </div>
                 <h3>Eco-Points</h3>
@@ -30,7 +30,7 @@
     <div class="col-md-4 mb-4">
         <div class="stats-card secondary eco-container">
             <div class="text-center">
-                <div class="icon">
+                <div class="icon float-animation" style="animation-delay: 0.5s;">
                     <i class="fas fa-trophy"></i>
                 </div>
                 <h3>Current Rank</h3>
@@ -44,7 +44,7 @@
     <div class="col-md-4 mb-4">
         <div class="stats-card accent eco-container">
             <div class="text-center">
-                <div class="icon">
+                <div class="icon float-animation" style="animation-delay: 1s;">
                     <i class="fas fa-globe-americas"></i>
                 </div>
                 <h3>Impact</h3>
@@ -55,6 +55,56 @@
     </div>
 </div>
 
+<<<<<<< Updated upstream
+=======
+<!-- Current Badge Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="eco-container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="section-title mb-3">
+                        <i class="fas fa-medal me-2"></i> Current Badge: {{ current_badge }}
+                    </h3>
+                    {% if next_badge and next_threshold %}
+                    <div class="mb-3">
+                        <p class="mb-2">Progress to next badge: <strong>{{ next_badge }}</strong></p>
+                        <div class="progress mb-2">
+                            {% set progress = ((user.eco_points / next_threshold) * 100) | int %}
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                 style="width: {{ progress }}%" 
+                                 aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ progress }}%
+                            </div>
+                        </div>
+                        <p class="text-muted small">{{ next_threshold - user.eco_points }} points needed for {{ next_badge }}</p>
+                    </div>
+                    {% else %}
+                    <p class="text-success"><i class="fas fa-crown me-2"></i>You've reached the highest badge level!</p>
+                    {% endif %}
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="badge-display">
+                        {% if current_badge == "Eco Beginner" %}
+                            <span class="badge-icon float-animation" style="font-size: 4rem;">🌱</span>
+                        {% elif current_badge == "Eco Warrior" %}
+                            <span class="badge-icon float-animation" style="font-size: 4rem;">🌿</span>
+                        {% elif current_badge == "Eco Hero" %}
+                            <span class="badge-icon float-animation" style="font-size: 4rem;">🌳</span>
+                        {% elif current_badge == "Eco Master" %}
+                            <span class="badge-icon float-animation" style="font-size: 4rem;">🌲</span>
+                        {% elif current_badge == "Eco Legend" %}
+                            <span class="badge-icon float-animation" style="font-size: 4rem;">🌍</span>
+                        {% endif %}
+                        <h4 class="mt-3">{{ current_badge }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+>>>>>>> Stashed changes
 <!-- Upload Waste Button -->
 <div class="row mb-5">
     <div class="col-12 text-center">
