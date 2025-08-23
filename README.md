@@ -43,7 +43,7 @@ Gamification, instant feedback, and SDG alignment make it perfect for hackathons
 
 ---
 
-## 🏅 Judges Will Love
+## Important Things
 
 - **Clear SDG Impact**: Directly supports UN goals 11, 12, 13.
 - **Gamified Learning**: Rewards eco-friendly actions, keeps users engaged.
