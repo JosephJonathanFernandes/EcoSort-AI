@@ -1,35 +1,31 @@
 import json
+import os
 
 # Dummy placeholder - replace with Pratik’s ML model
 def predict_waste(file):
     return "Plastic"
-import json
-
-import os
 
 def load_harm_scores():
     path = os.path.join(os.path.dirname(__file__), 'harm_scores.json')
     with open(path, 'r') as f:
         return json.load(f)
 
-# ...existing code...
+def get_harm_info(waste_type):
+    scores = load_harm_scores()
+    return scores.get(waste_type, None)
 
-# filepath: app/utils/model.py
-def get_points_and_badge(waste_type, action):
-    points_map = {
-        "Plastic": 50 if action == "Recycle" else 0,
-        "Organic": 20 if action == "Compost" else 0,
-        "Paper": 15 if action == "Recycle" else 0,
-        "Glass": 30 if action == "Reuse" else 0,
-        "Metal": 25 if action == "Recycle" else 0,
-        "E-Waste": 60 if action == "Dispose" else 0
-    }
-    points = points_map.get(waste_type, 0)
-    # Example: badge logic
-    if points < 100:
-        badge = "Eco Beginner"
-    elif points < 500:
-        badge = "Eco Warrior"
-    else:
-        badge = "Eco Hero"
-    return points, badge
+def get_advice(waste_type, lang="en"):
+    info = get_harm_info(waste_type)
+    if not info:
+        return None
+    if lang == "es":
+        return info.get("advice_es", info.get("advice"))
+    return info.get("advice")
+
+def get_recycling_tips(waste_type):
+    info = get_harm_info(waste_type)
+    if not info:
+        return None
+    return info.get("recycling_tips")
+
+

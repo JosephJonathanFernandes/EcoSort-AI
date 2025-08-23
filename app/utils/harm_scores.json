@@ -1,8 +1,83 @@
 {
-  "Plastic": {"decomposition": "400 years", "eco_score": 9, "advice": "Recycle at collection center"},
-  "Glass": {"decomposition": "1M years", "eco_score": 8, "advice": "Reuse bottles"},
-  "Organic": {"decomposition": "2 weeks", "eco_score": 2, "advice": "Compost it"},
-  "Metal": {"decomposition": "50 years", "eco_score": 7, "advice": "Recycle scrap"},
-  "Paper": {"decomposition": "2-6 weeks", "eco_score": 3, "advice": "Recycle or reuse"},
-  "E-Waste": {"decomposition": "1000 years", "eco_score": 10, "advice": "Dispose at e-waste bins"}
+  "Plastic": {
+    "decomposition": "400+ years",
+    "eco_score": 10,
+    "hazard_level": "high",
+    "advice": "Avoid single-use plastics; recycle at certified centers",
+    "advice_es": "Evite plásticos de un solo uso; recíclelos en centros certificados",
+    "recycling_tips": "Check local recycling codes; rinse containers before recycling.",
+    "reference": "https://www.nationalgeographic.com/environment/article/plastic-pollution"
+  },
+  "Glass": {
+    "decomposition": "1M years",
+    "eco_score": 7,
+    "hazard_level": "medium",
+    "advice": "Reuse and recycle glass containers",
+    "advice_es": "Reutilice y recicle envases de vidrio",
+    "recycling_tips": "Remove lids and caps; avoid mixing with ceramics.",
+    "reference": "https://www.epa.gov/smm/sustainable-management-materials-glass"
+  },
+  "Organic": {
+    "decomposition": "2 weeks",
+    "eco_score": 1,
+    "hazard_level": "low",
+    "advice": "Compost organic waste for soil enrichment",
+    "advice_es": "Composte residuos orgánicos para enriquecer el suelo",
+    "recycling_tips": "Use a compost bin; avoid adding meat or dairy.",
+    "reference": "https://www.epa.gov/recycle/composting-home"
+  },
+  "Metal": {
+    "decomposition": "50+ years",
+    "eco_score": 8,
+    "hazard_level": "medium",
+    "advice": "Recycle metals at scrap yards",
+    "advice_es": "Recicle metales en chatarrerías",
+    "recycling_tips": "Separate ferrous and non-ferrous metals; remove plastic parts.",
+    "reference": "https://www.epa.gov/smm/sustainable-management-materials-metals"
+  },
+  "Paper": {
+    "decomposition": "2-6 weeks",
+    "eco_score": 2,
+    "hazard_level": "low",
+    "advice": "Reuse and recycle paper products",
+    "advice_es": "Reutilice y recicle productos de papel",
+    "recycling_tips": "Keep paper dry and clean; avoid mixing with food waste.",
+    "reference": "https://www.epa.gov/recycle/paper-recycling"
+  },
+  "E-Waste": {
+    "decomposition": "1000+ years",
+    "eco_score": 10,
+    "hazard_level": "very high",
+    "advice": "Dispose only at authorized e-waste collection points",
+    "advice_es": "Deseche solo en puntos autorizados de recolección de residuos electrónicos",
+    "recycling_tips": "Remove batteries; erase personal data before disposal.",
+    "reference": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+  },
+  "Textiles": {
+    "decomposition": "2-5 months (natural fibers), 20-200 years (synthetic)",
+    "eco_score": 6,
+    "hazard_level": "medium",
+    "advice": "Donate usable clothes; recycle textiles at collection centers",
+    "advice_es": "Done ropa utilizable; recicle textiles en centros de recolección",
+    "recycling_tips": "Separate clean and dirty textiles; check for local textile recycling programs.",
+    "reference": "https://www.epa.gov/smm/sustainable-management-materials-textiles"
+  },
+  "Batteries": {
+    "decomposition": "100+ years",
+    "eco_score": 9,
+    "hazard_level": "very high",
+    "advice": "Dispose at hazardous waste facilities",
+    "advice_es": "Deseche en instalaciones de residuos peligrosos",
+    "recycling_tips": "Do not throw in regular trash; use battery recycling bins.",
+    "reference": "https://www.epa.gov/recycle/used-household-batteries"
+  },
+  "Medical Waste": {
+    "decomposition": "Varies",
+    "eco_score": 10,
+    "hazard_level": "very high",
+    "advice": "Dispose via authorized medical waste services",
+    "advice_es": "Deseche a través de servicios autorizados de residuos médicos",
+    "recycling_tips": "Never mix with regular waste; follow local regulations.",
+    "reference": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste"
+  }
 }

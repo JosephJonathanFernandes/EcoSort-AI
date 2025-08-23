@@ -6,4 +6,7 @@ def create_app():
     from .routes import main
     app.register_blueprint(main)
     
+    from .routes.gamification import gamification_bp
+    app.register_blueprint(gamification_bp)
+    
     return app
