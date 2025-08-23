@@ -2,7 +2,6 @@
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
 ![Flask](https://img.shields.io/badge/Flask-Backend-green?logo=flask)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-Model-orange?logo=tensorflow)
 ![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## 🌍 Overview
