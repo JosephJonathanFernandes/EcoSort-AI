@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EcoSort AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="logo" aria-hidden="true">♻️</span>
+                <a href="/" class="brand-name">EcoSort AI</a>
+            </div>
+            <nav aria-label="Global navigation" class="site-nav">
+                <ul class="nav-list">
+                    <li><a href="/">Home</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="icon-button" aria-pressed="false" aria-label="Toggle dark mode">
+                <span class="icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-inner">
+            <p>Built for Global AI Buildathon 2025 • MIT License</p>
+        </div>
+    </footer>
+
+    <div id="loadingOverlay" class="loading-overlay" hidden aria-hidden="true" aria-live="polite" aria-busy="true">
+        <div class="spinner" role="status" aria-label="Loading"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

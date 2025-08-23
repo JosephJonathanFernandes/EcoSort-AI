@@ -1,20 +1,68 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>AI Waste Segregation</title>
-</head>
-<body>
-    <h2>Upload Waste Image</h2>
-    <form method="POST" enctype="multipart/form-data">
-        <input type="file" name="file">
-        <button type="submit">Classify</button>
-    </form>
-    
-    {% if prediction %}
-        <h3>Prediction: {{ prediction }}</h3>
-        <p>Decomposition: {{ harm.decomposition }}</p>
-        <p>Eco-Score: {{ harm.eco_score }}/10</p>
-        <p>Advice: {{ harm.advice }}</p>
-    {% endif %}
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}EcoSort AI — Waste Segregation{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1 class="headline">Classify Waste Smarter</h1>
+        <p class="subhead">Upload a photo to identify the material, see decomposition time, eco impact, and get disposal advice.</p>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <h2 class="card-title">Upload Waste Image</h2>
+            <form id="uploadForm" method="POST" enctype="multipart/form-data" class="stack">
+                <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload image by browsing or drag and drop">
+                    <input id="fileInput" name="file" type="file" accept="image/*" class="file-input" aria-label="Choose image file">
+                    <div class="dropzone-inner">
+                        <div class="preview" id="imagePreview" hidden>
+                            <img id="previewImg" alt="Selected image preview" />
+                        </div>
+                        <div class="dropzone-copy">
+                            <p><strong>Drag & drop</strong> an image here, or</p>
+                            <button type="button" class="button" id="browseButton">Browse files</button>
+                            <p class="hint">PNG, JPG, or JPEG up to 10MB</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="submitButton" type="submit" class="button primary" disabled>Classify</button>
+                    <button id="clearButton" type="button" class="button ghost" hidden>Clear</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Result</h2>
+            {% if prediction %}
+                <div class="result" aria-live="polite">
+                    <div class="result-row">
+                        <span class="result-label">Prediction</span>
+                        <span class="badge">{{ prediction }}</span>
+                    </div>
+                    {% if harm %}
+                        <div class="result-row">
+                            <span class="result-label">Decomposition</span>
+                            <span>{{ harm.decomposition }}</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Eco-Score</span>
+                            <span>
+                                <meter min="0" max="10" low="3" high="7" optimum="0" value="{{ harm.eco_score | default(0) }}"></meter>
+                                <span class="score">{{ harm.eco_score }}/10</span>
+                            </span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Advice</span>
+                            <span>{{ harm.advice }}</span>
+                        </div>
+                    {% else %}
+                        <p>No harm data available for this category.</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="muted">No prediction yet. Upload an image to get started.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
