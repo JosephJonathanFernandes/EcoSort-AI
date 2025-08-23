@@ -3,11 +3,16 @@ import json
 # Dummy placeholder - replace with Pratik’s ML model
 def predict_waste(file):
     return "Plastic"
+import json
 
-def load_harm_score(category):
-    with open("app/utils/harm_scores.json", "r") as f:
-        data = json.load(f)
-    return data.get(category, {})
+import os
+
+def load_harm_scores():
+    path = os.path.join(os.path.dirname(__file__), 'harm_scores.json')
+    with open(path, 'r') as f:
+        return json.load(f)
+
+# ...existing code...
 
 # filepath: app/utils/model.py
 def get_points_and_badge(waste_type, action):
