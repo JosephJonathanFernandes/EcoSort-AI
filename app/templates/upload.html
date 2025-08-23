@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Waste - Waste-to-Eco{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center mb-4">
+        <h1 class="display-5 fw-bold section-title">Upload Waste</h1>
+        <p class="lead">Upload a photo of your waste for classification and earn eco-points</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    {% if not result %}
+    <!-- Upload Form -->
+    <div class="col-md-8">
+        <div class="eco-container">
+            <form method="POST" enctype="multipart/form-data" class="p-3">
+                <div class="upload-container mb-4">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>Drag and drop your image here</h4>
+                    <p class="text-muted">or click to browse files</p>
+                    <input type="file" class="form-control visually-hidden" id="file" name="file" accept="image/*" required>
+                </div>
+                <div class="mb-3 text-center">
+                    <div class="form-text">Supported formats: JPG, PNG, GIF</div>
+                </div>
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                            I confirm this is a waste item I've recycled
+                        </label>
+                    </div>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload me-2"></i> Upload and Classify
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="eco-container mt-4">
+            <h4 class="section-title"><i class="fas fa-info-circle me-2"></i> How it works</h4>
+            <div class="row mt-4">
+                <div class="col-md-4 text-center mb-3">
+                    <div class="icon mb-3">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h5>Take a Photo</h5>
+                    <p class="text-muted">Capture a clear image of your waste item</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <div class="icon mb-3">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h5>Upload</h5>
+                    <p class="text-muted">Submit your image for AI classification</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <div class="icon mb-3">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h5>Earn Rewards</h5>
+                    <p class="text-muted">Get eco-points and unlock badges</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Classification Result -->
+    <div class="col-md-8">
+        <div class="result-card">
+            <div class="result-header">
+                <h3 class="mb-0"><i class="fas fa-check-circle me-2"></i> Classification Result</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <img src="{{ file_url }}" alt="Uploaded waste" class="img-fluid rounded mb-3 shadow">
+                    </div>
+                    <div class="col-md-7">
+                        <h4 class="mb-3">Waste Type: <span class="eco-points">{{ result.category }}</span></h4>
+                        
+                        <div class="mt-4">
+                            <h5 class="mb-3">Environmental Impact</h5>
+                            <div class="progress mb-2">
+                                <div class="progress-bar" role="progressbar" 
+                                     style="width: {{ result.harm_score * 10 }}%" 
+                                     aria-valuenow="{{ result.harm_score }}" aria-valuemin="0" aria-valuemax="10">
+                                    {{ result.harm_score }}/10
+                                </div>
+                            </div>
+                            <p class="text-muted">Harm score: measures environmental impact if not recycled properly</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5 class="mb-3">Rewards</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon me-3">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 eco-points">+{{ result.eco_points }} eco-points</h4>
+                                    <p class="text-muted mb-0">Added to your balance</p>
+                                </div>
+                            </div>
+                            
+                            {% if result.badge_unlocked %}
+                            <div class="alert alert-warning mt-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-medal fa-2x text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="alert-heading mb-1">New Badge Unlocked!</h5>
+                                        <p class="mb-0">{{ result.badge_unlocked }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-success me-2">
+                        <i class="fas fa-redo me-1"></i> Upload Another
+                    </a>
+                    <a href="{{ url_for('main.index') }}" class="btn btn-success">
+                        <i class="fas fa-home me-1"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

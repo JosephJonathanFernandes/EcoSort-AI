@@ -1,0 +1,394 @@
+:root {
+  /* Earth and ecosystem color palette */
+  --primary: #4b7f52;      /* Forest green */
+  --primary-light: #7da87b; /* Light moss */
+  --primary-dark: #2c5530;  /* Deep forest */
+  --secondary: #8b5e34;    /* Earth brown */
+  --secondary-light: #c49a6c; /* Sandy brown */
+  --secondary-dark: #5e3c1e; /* Deep soil */
+  --accent: #d9b504;       /* Sunflower yellow */
+  --accent-light: #f5d547; /* Light yellow */
+  --accent-dark: #a68b00;  /* Amber */
+  --text-primary: #2d3b36;  /* Dark forest */
+  --text-secondary: #5f6b66; /* Slate gray */
+  --text-light: #ffffff;    /* White */
+  --bg-light: #f8f9f6;      /* Off-white with green tint */
+  --bg-dark: #2d3b36;       /* Dark forest */
+  --success: #4b7f52;       /* Same as primary */
+  --warning: #d9b504;       /* Same as accent */
+  --danger: #c15b5b;        /* Earthy red */
+  --info: #5e8b9e;          /* Muted blue */
+  --border-radius: 0.375rem; /* Slightly reduced for minimalism */
+  --box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+  --transition: all 0.25s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-light);
+  background-image: url('../images/1.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  line-height: 1.6;
+}
+
+/* Animation - more subtle */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation - minimalistic */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: var(--transition);
+  padding: 0.5rem 1rem;
+  margin: 0 0.25rem;
+  border-radius: var(--border-radius);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background-color: rgba(75, 127, 82, 0.05);
+}
+
+.nav-link.active {
+  color: var(--primary) !important;
+  background-color: rgba(75, 127, 82, 0.1);
+}
+
+/* Section Titles */
+.section-title {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Cards and Containers - more minimalistic */
+.eco-container {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.eco-container:hover {
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Stats Cards */
+.stats-card {
+  height: 100%;
+  transition: var(--transition);
+  overflow: hidden;
+  position: relative;
+  border-radius: var(--border-radius);
+}
+
+.stats-card.primary {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: var(--text-light);
+}
+
+.stats-card.secondary {
+  background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+  color: var(--text-light);
+}
+
+.stats-card.accent {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  color: var(--text-light);
+}
+
+.stats-card .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.stats-card .stat-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.stats-card .stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Eco Points */
+.eco-points {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Icons - more minimalistic */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(75, 127, 82, 0.08);
+  color: var(--primary);
+  font-size: 1.25rem;
+  transition: var(--transition);
+}
+
+/* Badges */
+.badge-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  height: 100%;
+}
+
+.badge-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.badge-card.unlocked {
+  border-left-color: var(--primary);
+}
+
+.badge-card.locked {
+  border-left-color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.badge-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  font-size: 1.75rem;
+  transition: var(--transition);
+}
+
+.badge-icon.unlocked {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: white;
+}
+
+.badge-icon.locked {
+  background-color: #e9ecef;
+  color: #adb5bd;
+}
+
+/* Progress Bars */
+.progress {
+  height: 0.6rem;
+  background-color: #e9ecef;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background-color: var(--primary);
+  border-radius: 1rem;
+}
+
+/* Leaderboard */
+.leaderboard-table {
+  background-color: transparent;
+}
+
+.leaderboard-table th {
+  border-top: none;
+  border-bottom: 2px solid #e9ecef;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.leaderboard-table td {
+  vertical-align: middle;
+  border-color: #f0f0f0;
+  padding: 0.75rem 1rem;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.rank-badge.gold {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  color: white;
+}
+
+.rank-badge.silver {
+  background: linear-gradient(135deg, #d1d1d1, #a0a0a0);
+  color: white;
+}
+
+.rank-badge.bronze {
+  background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+  color: white;
+}
+
+.current-user {
+  background-color: rgba(75, 127, 82, 0.05);
+}
+
+/* Upload Form */
+.upload-form {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 2rem;
+}
+
+.file-upload-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+  border: 2px dashed #e9ecef;
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.file-upload-wrapper:hover {
+  border-color: var(--primary);
+}
+
+.file-upload-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+/* Result Card */
+.result-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+}
+
+.result-header {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: white;
+  padding: 1rem 1.5rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+footer a {
+  color: var(--text-light);
+  opacity: 0.8;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+footer a:hover {
+  opacity: 1;
+  color: white;
+}
+
+footer ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-outline-success {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-success {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-success:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .stats-card {
+    margin-bottom: 1rem;
+  }
+  
+  .badge-card {
+    margin-bottom: 1rem;
+  }
+  
+  .icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+}
