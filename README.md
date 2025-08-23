@@ -2,6 +2,9 @@
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
 ![Flask](https://img.shields.io/badge/Flask-Backend-green?logo=flask)
+![HTML](https://img.shields.io/badge/HTML-Frontend-orange?logo=html5)
+![CSS](https://img.shields.io/badge/CSS-Styling-blue?logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-yellow?logo=javascript)
 ![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## 🌍 Overview
