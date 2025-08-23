@@ -60,7 +60,7 @@ Gamification, instant feedback, and SDG alignment make it perfect for hackathons
   - 📖 Clear README with setup & usage instructions  
   - 🐍 All source code (.py files, Jupyter notebooks)  
   - 📦 requirements.txt listing all dependencies  
-  - 📁 Dataset file or [Dataset Link](https://github.com/garythung/trashnet)  
+  - 📁 Garbage Classification [Dataset Link](https://share.google/UAv2WkOLCGbk2cnY8)  
   - 🎬 [Video Presentation (YouTube)](https://youtu.be/your_video_id)
 
 ---
