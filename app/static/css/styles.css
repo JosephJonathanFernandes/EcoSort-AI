@@ -98,297 +98,267 @@ body {
 }
 
 .eco-container:hover {
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
-}
-
-/* Stats Cards */
-.stats-card {
-  height: 100%;
-  transition: var(--transition);
-  overflow: hidden;
-  position: relative;
-  border-radius: var(--border-radius);
-}
-
-.stats-card.primary {
-  background: linear-gradient(135deg, var(--primary-light), var(--primary));
-  color: var(--text-light);
-}
-
-.stats-card.secondary {
-  background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
-  color: var(--text-light);
-}
-
-.stats-card.accent {
-  background: linear-gradient(135deg, var(--accent-light), var(--accent));
-  color: var(--text-light);
-}
-
-.stats-card .icon {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  display: inline-block;
-  width: 60px;
-  height: 60px;
-  line-height: 60px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.stats-card .stat-value {
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.stats-card .stat-label {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-
-/* Eco Points */
-.eco-points {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Icons - more minimalistic */
-.icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background-color: rgba(75, 127, 82, 0.08);
-  color: var(--primary);
-  font-size: 1.25rem;
-  transition: var(--transition);
-}
-
-/* Badges */
-.badge-card {
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  transition: var(--transition);
-  border-left: 3px solid transparent;
-  height: 100%;
-}
-
-.badge-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
-}
-
-.badge-card.unlocked {
   border-left-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
 }
 
-.badge-card.locked {
-  border-left-color: var(--text-secondary);
-  opacity: 0.7;
-}
-
-.badge-icon {
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  margin: 0 auto 1rem;
-  font-size: 1.75rem;
-  transition: var(--transition);
-}
-
-.badge-icon.unlocked {
-  background: linear-gradient(135deg, var(--primary-light), var(--primary));
-  color: white;
-}
-
-.badge-icon.locked {
-  background-color: #e9ecef;
-  color: #adb5bd;
-}
-
-/* Progress Bars */
-.progress {
-  height: 0.6rem;
-  background-color: #e9ecef;
-  border-radius: 1rem;
-  overflow: hidden;
-}
-
-.progress-bar {
-  background-color: var(--primary);
-  border-radius: 1rem;
-}
-
-/* Leaderboard */
-.leaderboard-table {
-  background-color: transparent;
-}
-
-.leaderboard-table th {
-  border-top: none;
-  border-bottom: 2px solid #e9ecef;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
-}
-
-.leaderboard-table td {
-  vertical-align: middle;
-  border-color: #f0f0f0;
-  padding: 0.75rem 1rem;
-}
-
-.rank-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #e9ecef;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-.rank-badge.gold {
-  background: linear-gradient(135deg, var(--accent-light), var(--accent));
-  color: white;
-}
-
-.rank-badge.silver {
-  background: linear-gradient(135deg, #d1d1d1, #a0a0a0);
-  color: white;
-}
-
-.rank-badge.bronze {
-  background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
-  color: white;
-}
-
-.current-user {
-  background-color: rgba(75, 127, 82, 0.05);
-}
-
-/* Upload Form */
-.upload-form {
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  padding: 2rem;
-}
-
-.file-upload-wrapper {
-  position: relative;
-  margin-bottom: 1.5rem;
-  border: 2px dashed #e9ecef;
+/* Enhanced Upload Interface */
+.upload-container {
+  border: 2px dashed var(--primary-light);
   border-radius: var(--border-radius);
   padding: 2rem;
   text-align: center;
+  background-color: rgba(255, 255, 255, 0.9);
   transition: var(--transition);
-}
-
-.file-upload-wrapper:hover {
-  border-color: var(--primary);
-}
-
-.file-upload-icon {
-  font-size: 2.5rem;
-  color: var(--primary);
-  margin-bottom: 1rem;
-}
-
-/* Result Card */
-.result-card {
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  cursor: pointer;
+  position: relative;
   overflow: hidden;
 }
 
-.result-header {
-  background: linear-gradient(135deg, var(--primary-light), var(--primary));
-  color: white;
-  padding: 1rem 1.5rem;
+.upload-container:hover {
+  border-color: var(--primary);
+  background-color: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
 }
 
-/* Footer */
-footer {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+.upload-container.dragover {
+  border-color: var(--success);
+  background-color: rgba(75, 127, 82, 0.1);
+  transform: scale(1.02);
 }
 
-footer a {
-  color: var(--text-light);
-  opacity: 0.8;
-  text-decoration: none;
+.upload-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
   transition: var(--transition);
 }
 
-footer a:hover {
-  opacity: 1;
+.upload-container:hover .upload-icon {
+  transform: scale(1.1);
+  color: var(--primary-dark);
+}
+
+/* File Input Styling */
+input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Loading States */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.loading .upload-container {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Result Card Enhancements */
+.result-card {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: white;
+  padding: 1.5rem;
+  text-align: center;
 }
 
-footer ul li {
-  margin-bottom: 0.5rem;
+/* Confidence Bar Animation */
+.progress-bar {
+  transition: width 1.5s ease-in-out;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Buttons */
-.btn-primary {
-  background-color: var(--primary);
-  border-color: var(--primary);
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
 }
 
-.btn-primary:hover {
-  background-color: var(--primary-dark);
-  border-color: var(--primary-dark);
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
-.btn-outline-success {
-  color: var(--primary);
-  border-color: var(--primary);
+/* Eco Points Animation */
+.eco-points {
+  font-weight: 600;
+  color: var(--success);
+  transition: var(--transition);
 }
 
-.btn-outline-success:hover {
-  background-color: var(--primary);
-  border-color: var(--primary);
+.eco-points.animate__animated {
+  animation-duration: 0.8s;
 }
 
-.btn-success {
-  background-color: var(--primary);
-  border-color: var(--primary);
+/* Badge Unlock Animation */
+.alert-warning {
+  animation: badgeUnlock 0.6s ease-out;
 }
 
-.btn-success:hover {
-  background-color: var(--primary-dark);
-  border-color: var(--primary-dark);
+@keyframes badgeUnlock {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
-/* Responsive Adjustments */
+/* Fallback Mode Indicator */
+.badge.bg-warning {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Image Preview */
+#image-preview-container {
+  display: none;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+#image-preview {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  border: 3px solid var(--primary-light);
+}
+
+/* Error Messages */
+.alert-danger {
+  border-left: 4px solid var(--danger);
+  background-color: rgba(193, 91, 91, 0.1);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Success Messages */
+.alert-success {
+  border-left: 4px solid var(--success);
+  background-color: rgba(75, 127, 82, 0.1);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* Info Messages */
+.alert-info {
+  border-left: 4px solid var(--info);
+  background-color: rgba(94, 139, 158, 0.1);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
-  .stats-card {
-    margin-bottom: 1rem;
+  .upload-container {
+    padding: 1.5rem;
   }
   
-  .badge-card {
-    margin-bottom: 1rem;
+  .upload-icon {
+    font-size: 2.5rem;
   }
   
-  .icon {
-    width: 45px;
-    height: 45px;
-    font-size: 1.1rem;
+  .result-card .row {
+    flex-direction: column;
   }
+  
+  .result-card .col-md-4,
+  .result-card .col-md-8 {
+    width: 100%;
+  }
+}
+
+/* Loading Spinner */
+.fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Buttons */
+.btn {
+  transition: var(--transition);
+  border-radius: var(--border-radius);
+  font-weight: 500;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Form Enhancements */
+.form-control {
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(75, 127, 82, 0.25);
+}
+
+/* Checkbox Styling */
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(75, 127, 82, 0.25);
 }

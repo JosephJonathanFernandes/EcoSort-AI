@@ -1,6 +1,7 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, current_app
 from werkzeug.utils import secure_filename
 import os, random
+from app.utils.model import predict_waste, calculate_eco_points, get_harm_info, get_advice, get_recycling_tips
 
 main = Blueprint("main", __name__)
 
@@ -41,30 +42,86 @@ badges_data = [
 def allowed_file(filename, app):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
 
-def classify_waste(filename):
-    waste_types = ['plastic bottle', 'paper', 'glass jar', 'aluminum can', 'cardboard', 'organic waste']
+def classify_waste_with_model(filepath):
+    """
+    Classify waste using the YOLO model
+    """
+    try:
+        # Use the actual model for prediction
+        prediction = predict_waste(filepath)
+        
+        if prediction['success']:
+            waste_type = prediction['category']
+            confidence = prediction['confidence']
+            
+            # Calculate eco points based on waste type and confidence
+            eco_points = calculate_eco_points(waste_type, confidence)
+            
+            # Get additional information
+            harm_info = get_harm_info(waste_type)
+            advice = get_advice(waste_type)
+            recycling_tips = get_recycling_tips(waste_type)
+            
+            # Check for badge unlock (simplified logic)
+            badge_unlocked = None
+            if random.random() < 0.2:  # 20% chance to unlock a badge
+                for badge in badges_data:
+                    if not badge['unlocked']:
+                        badge_unlocked = badge['name']
+                        break
+            
+            return {
+                'category': waste_type,
+                'confidence': confidence,
+                'eco_points': eco_points,
+                'badge_unlocked': badge_unlocked,
+                'harm_info': harm_info,
+                'advice': advice,
+                'recycling_tips': recycling_tips,
+                'success': True
+            }
+        else:
+            # Fallback to random classification if model fails
+            return classify_waste_fallback()
+            
+    except Exception as e:
+        print(f"Error in waste classification: {str(e)}")
+        return classify_waste_fallback()
+
+def classify_waste_fallback():
+    """
+    Fallback classification when model fails
+    """
+    waste_types = ['plastic', 'paper', 'glass', 'metal', 'cardboard', 'organic']
     waste_type = random.choice(waste_types)
-
+    
     harm_scores = {
-        'plastic bottle': 8.5,
+        'plastic': 8.5,
         'paper': 4.2,
-        'glass jar': 6.8,
-        'aluminum can': 9.1,
+        'glass': 6.8,
+        'metal': 9.1,
         'cardboard': 3.5,
-        'organic waste': 2.0
+        'organic': 2.0
     }
-
+    
     harm_score = harm_scores.get(waste_type, 5.0)
     eco_points = int(harm_score * 1.5)
-
+    
     badge_unlocked = None
     if random.random() < 0.3:
         for badge in badges_data:
             if not badge['unlocked']:
                 badge_unlocked = badge['name']
                 break
-
-    return {'category': waste_type, 'harm_score': harm_score, 'eco_points': eco_points, 'badge_unlocked': badge_unlocked}
+    
+    return {
+        'category': waste_type,
+        'confidence': 0.5,  # Default confidence for fallback
+        'eco_points': eco_points,
+        'badge_unlocked': badge_unlocked,
+        'success': False,
+        'fallback': True
+    }
 
 # --- Routes ---
 @main.route('/')
@@ -82,13 +139,17 @@ def upload():
         if file.filename == '':
             return redirect(request.url)
 
-        if file and allowed_file(file.filename, main.app):
+        if file and allowed_file(file.filename, current_app):
             filename = secure_filename(file.filename)
-            filepath = os.path.join(main.app.config['UPLOAD_FOLDER'], filename)
+            filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
             file.save(filepath)
 
-            result = classify_waste(filename)
-            user_data['eco_points'] += result['eco_points']
+            # Use the actual model for classification
+            result = classify_waste_with_model(filepath)
+            
+            # Update user points
+            if result['success']:
+                user_data['eco_points'] += result['eco_points']
 
             return render_template('upload.html', result=result, file_url=url_for('static', filename=f'uploads/{filename}'))
     return render_template('upload.html', result=None)
