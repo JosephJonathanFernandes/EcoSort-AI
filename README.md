@@ -138,9 +138,6 @@ python run.py
 3. **View Results**: Harm Score, decomposition time, disposal advice
 4. **Earn Rewards**: Eco-Points & Badges for correct recycling actions
 
-## 📸 Preview
-![EcoSort Demo](static/demo.png)
-
 ---
 
 ## 🏆 Hackathon Impact
