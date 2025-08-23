@@ -2,6 +2,5 @@ flask
 torch
 torchvision
 pillow
-pytorch
 ultralytics
 
