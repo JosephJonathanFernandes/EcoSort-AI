@@ -1,0 +1,39 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Model files and datasets
+model/*.h5
+model/*.pt
+*.ckpt
+*.onnx
+*.tflite
+*.pkl
+*.joblib
+*.csv
+*.zip
+*.tar
+*.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/project settings
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Deployment/Build
+*.egg-info/
+dist/
+build/

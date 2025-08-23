@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Waste Segregation</title>
+</head>
+<body>
+    <h2>Upload Waste Image</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Classify</button>
+    </form>
+    
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+        <p>Decomposition: {{ harm.decomposition }}</p>
+        <p>Eco-Score: {{ harm.eco_score }}/10</p>
+        <p>Advice: {{ harm.advice }}</p>
+    {% endif %}
+</body>
+</html>

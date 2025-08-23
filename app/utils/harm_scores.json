@@ -1,0 +1,8 @@
+{
+  "Plastic": {"decomposition": "400 years", "eco_score": 9, "advice": "Recycle at collection center"},
+  "Glass": {"decomposition": "1M years", "eco_score": 8, "advice": "Reuse bottles"},
+  "Organic": {"decomposition": "2 weeks", "eco_score": 2, "advice": "Compost it"},
+  "Metal": {"decomposition": "50 years", "eco_score": 7, "advice": "Recycle scrap"},
+  "Paper": {"decomposition": "2-6 weeks", "eco_score": 3, "advice": "Recycle or reuse"},
+  "E-Waste": {"decomposition": "1000 years", "eco_score": 10, "advice": "Dispose at e-waste bins"}
+}
