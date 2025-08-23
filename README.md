@@ -26,18 +26,36 @@ It classifies waste into categories (Plastic, Metal, Glass, Organic, Paper, E-Wa
 - **Eco-Harm Score**: Decomposition time & environmental impact
 - **Disposal Guidance**: Tailored advice for each waste type
 - **Gamification**: Eco-Points, badges (Eco Beginner → Eco Warrior → Eco Hero)
+  - *Example*: Recycling a plastic bottle = 20 harm points avoided → 20 EcoPoints earned!
 - **Simple Flask Web App**: Upload, classify, and track impact
 - **Future Scope**: Leaderboards, community challenges, AR-based detection
 
 ---
 
-## 🛠️ Tech Stack
+## ✨ Why EcoSort-AI?
 
-- **Python 3.8+**
-- **Flask** (Backend & Routing)
-- **TensorFlow / PyTorch** (AI Model)
-- **HTML, CSS, Jinja2** (Frontend)
-- **JSON** (Eco-Harm Score data)
+**EcoSort-AI isn't just another recycling app.**  
+It empowers users to make smarter, greener choices—turning everyday actions into measurable climate impact.  
+Gamification, instant feedback, and SDG alignment make it perfect for hackathons, classrooms, and communities.
+
+---
+
+## 🏅 Judges Will Love
+
+- **Clear SDG Impact**: Directly supports UN goals 11, 12, 13.
+- **Gamified Learning**: Rewards eco-friendly actions, keeps users engaged.
+- **Visual Analytics**: Real-time charts and badges for instant feedback.
+- **Ready-to-Demo**: Simple setup, clean UI, and sample data included.
+
+---
+
+## 🔗 Quick Links
+
+- [Live Demo](https://yourapp.onrender.com)
+- [Project Structure](#project-structure)
+- [Features](#features)
+- [Getting Started](#getting-started)
+- [Team](#team)
 
 ---
 
@@ -104,6 +122,9 @@ python run.py
 3. **View Results**: Harm Score, decomposition time, disposal advice
 4. **Earn Rewards**: Eco-Points & Badges for correct recycling actions
 
+## 📸 Preview
+![EcoSort Demo](static/demo.png)
+
 ---
 
 ## 🏆 Hackathon Impact
@@ -122,8 +143,16 @@ python run.py
 
 ---
 
+## 🚀 Live Demo
+[EcoSort-AI Online](https://yourapp.onrender.com)
+
 ## 📌 License
 
 MIT License – Free to use & modify
 
 ---
+
+## 📞 Contact & Support
+
+Questions, feedback, or want to join the team?  
+Open an issue or email josephfernandes273@gmail.com
