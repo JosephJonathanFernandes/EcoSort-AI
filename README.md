@@ -1,35 +1,44 @@
-# ♻️ AI Waste Segregation + Impact Tracker
+# ♻️ EcoSort-AI: Waste Segregation & Impact Tracker
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-Backend-green?logo=flask)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Model-orange?logo=tensorflow)
+![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## 🌍 Overview
-This project is built for **Global AI Buildathon 2025**.  
-It is an **AI-powered waste segregation system** that classifies waste into categories (Plastic, Metal, Glass, Organic, Paper, E-Waste) and provides:
 
-- **Eco-Harm Score** (environmental impact & decomposition years)  
-- **Actionable advice** for safe disposal  
-- **Gamification with Eco-Points & Badges** to encourage sustainable behavior  
+**EcoSort-AI** is an AI-powered waste segregation system built for the **Global AI Buildathon 2025**.  
+It classifies waste into categories (Plastic, Metal, Glass, Organic, Paper, E-Waste) and provides:
 
-Aligned with **UN SDGs**:
-- SDG 11: Sustainable Cities & Communities  
-- SDG 12: Responsible Consumption & Production  
-- SDG 13: Climate Action  
+- **Eco-Harm Score**: Environmental impact & decomposition years
+- **Actionable Disposal Advice**: Safe, sustainable recommendations
+- **Gamification**: Earn Eco-Points & Badges for eco-friendly actions
+
+**Aligned with UN SDGs:**
+- SDG 11: Sustainable Cities & Communities
+- SDG 12: Responsible Consumption & Production
+- SDG 13: Climate Action
 
 ---
 
 ## 🚀 Features
-- AI Waste Classification using pre-trained ML models  
-- Harm score mapping with **decomposition time & eco impact**  
-- Gamification: Eco-Points, badges (Eco Beginner → Eco Warrior → Eco Hero)  
-- Flask web app with simple upload & result display  
-- Future Scope: Leaderboards, community challenges, AR-based real-time detection  
+
+- **AI Waste Classification** (Plastic, Metal, Glass, Organic, Paper, E-Waste)
+- **Eco-Harm Score**: Decomposition time & environmental impact
+- **Disposal Guidance**: Tailored advice for each waste type
+- **Gamification**: Eco-Points, badges (Eco Beginner → Eco Warrior → Eco Hero)
+- **Simple Flask Web App**: Upload, classify, and track impact
+- **Future Scope**: Leaderboards, community challenges, AR-based detection
 
 ---
 
 ## 🛠️ Tech Stack
-- **Python**  
-- **Flask** (Backend + Routing)  
-- **TensorFlow / PyTorch** (AI Model)  
-- **HTML, CSS, Jinja2** (Frontend)  
-- **JSON** (Harm Score data)  
+
+- **Python 3.8+**
+- **Flask** (Backend & Routing)
+- **TensorFlow / PyTorch** (AI Model)
+- **HTML, CSS, Jinja2** (Frontend)
+- **JSON** (Eco-Harm Score data)
 
 ---
 
@@ -57,69 +66,65 @@ waste-segregation-ai/
 
 ## ⚡ Getting Started
 
-### 1. Clone Repo
-- git clone https://github.com/JosephJonathanFernandes/EcoSort-AI.git
-- cd waste-segregation-ai
+### 1. Clone the Repository
 
----
+```bash
+git clone https://github.com/JosephJonathanFernandes/EcoSort-AI.git
+cd waste-segregation-ai
+```
 
-### 2. Create Virtual Environment
-- python -m venv venv
-- source venv/bin/activate    # Linux/Mac
-- venv\Scripts\activate       # Windows
+### 2. Create a Virtual Environment
 
----
+```bash
+python -m venv venv
+# Activate:
+source venv/bin/activate    # Linux/Mac
+venv\Scripts\activate       # Windows
+```
 
 ### 3. Install Dependencies
-- pip install -r requirements.txt
 
----
+```bash
+pip install -r requirements.txt
+```
 
-### 4. Run App
-- python run.py
+### 4. Run the Application
 
----
+```bash
+python run.py
+```
 
-- App runs on: http://127.0.0.1:5000
+- App runs at: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 ---
 
 ## 🎯 Demo Flow
 
-- Upload an image of waste (plastic, paper, organic, etc.).
-
-- AI classifies the type of waste.
-
-- App shows Harm Score, decomposition time, and disposal advice.
-
-- User earns Eco-Points and Badges for correct recycling actions.
+1. **Upload** an image of waste (plastic, paper, organic, etc.)
+2. **AI Classifies** the type of waste
+3. **View Results**: Harm Score, decomposition time, disposal advice
+4. **Earn Rewards**: Eco-Points & Badges for correct recycling actions
 
 ---
 
-##  🏆 Hackathon Impact
+## 🏆 Hackathon Impact
 
-- This project goes beyond classification:
+- **Beyond Classification**: Educates users about environmental harm
+- **Motivates Action**: Gamification for sustainable behavior
+- **Promotes Sustainability**: Aligned with UN SDGs
 
-- Educates users about environmental harm.
-
-- Motivates action through gamification.
-
-- Promotes sustainability aligned with UN SDGs.
- 
 ---
 
 ## 👩‍💻 Team
 
-- Giselle – UI/UX and Frontend
-
-- Pratik – ML Lead , Python Dev
-
-- Joseph – Integration, Logic , Ideas , Version Control
-
-
+- **Giselle** – UI/UX & Frontend
+- **Pratik** – ML Lead, Python Developer
+- **Joseph** – Integration, Logic, Ideas, Version Control
 
 ---
 
 ## 📌 License
 
-- MIT License – Free to use & modify
+MIT License – Free to use & modify
+
+---
