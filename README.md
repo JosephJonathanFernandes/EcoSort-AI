@@ -35,30 +35,30 @@ Aligned with **UN SDGs**:
 
 ## 📂 Project Structure
 
+```
 waste-segregation-ai/
-│── app/
-│ ├── init.py # Flask app init
-│ ├── routes.py # Routes
-│ ├── static/ # CSS, JS, images
-│ ├── templates/ # HTML (UI)
-│ └── utils/
-│ ├── model.py # ML model logic
-│ └── harm_scores.json# Eco-Harm data
-│
-│── model/ # Trained model(s)
-│ └── waste_classifier.h5
-│
-│── requirements.txt # Dependencies
-│── run.py # Entry point
-│── README.md # Project docs
-│── .gitignore # Ignore unnecessary files
+├── app/
+│   ├── __init__.py           # Flask app initialization
+│   ├── routes.py             # App routes
+│   ├── static/               # CSS, JS, images
+│   ├── templates/            # HTML (UI)
+│   └── utils/
+│       ├── model.py          # ML model logic
+│       └── harm_scores.json  # Eco-Harm data
+├── model/                    # Trained model(s)
+│   └── waste_classifier.h5
+├── requirements.txt          # Dependencies
+├── run.py                    # Entry point
+├── README.md                 # Project docs
+└── .gitignore                # Ignore unnecessary files
+```
 
 ---
 
 ## ⚡ Getting Started
 
 ### 1. Clone Repo
-- ```bash
+ ```bash
 - git clone https://github.com/JosephJonathanFernandes/EcoSort-AI.git
 - cd waste-segregation-ai
 
