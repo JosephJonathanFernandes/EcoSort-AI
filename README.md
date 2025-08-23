@@ -159,9 +159,6 @@ python run.py
 
 ---
 
-## 🚀 Live Demo
-[EcoSort-AI Online](https://yourapp.onrender.com)
-
 ## 📌 License
 
 MIT License – Free to use & modify
