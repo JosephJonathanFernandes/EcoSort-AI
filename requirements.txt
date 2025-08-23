@@ -1,5 +1,7 @@
 flask
-tensorflow
+torch
+torchvision
 pillow
 pytorch
 ultralytics
+

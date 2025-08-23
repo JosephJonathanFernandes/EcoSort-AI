@@ -17,5 +17,5 @@ def create_app():
     # Register routes
     from app.routes import main
     app.register_blueprint(main)
-
+    
     return app

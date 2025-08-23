@@ -3,7 +3,8 @@ from werkzeug.utils import secure_filename
 import os, random
 from app.utils.model import predict_waste, calculate_eco_points, get_harm_info, get_advice, get_recycling_tips
 
-main = Blueprint("main", __name__)
+main = Blueprint('main', __name__)
+
 
 # --- Mock Data ---
 user_data = {
@@ -161,3 +162,4 @@ def leaderboard():
 @main.route('/badges')
 def badges():
     return render_template('badges.html', badges=badges_data)
+

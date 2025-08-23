@@ -1,3 +1,4 @@
+
 // Main JavaScript for Waste-to-Eco application
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -223,3 +224,4 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+

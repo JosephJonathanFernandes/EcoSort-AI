@@ -3,6 +3,7 @@ import os
 from ultralytics import YOLO
 import torch
 
+
 # Initialize the YOLO model
 def load_model():
     """Load the YOLO model from the app/model directory"""
@@ -78,6 +79,7 @@ def predict_waste(image_path):
             'success': False,
             'error': str(e)
         }
+
 
 def load_harm_scores():
     path = os.path.join(os.path.dirname(__file__), 'harm_scores.json')
