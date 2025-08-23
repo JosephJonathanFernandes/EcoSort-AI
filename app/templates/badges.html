@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Badges - Waste-to-Eco{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center mb-4">
+        <h1 class="display-5 fw-bold section-title">Your Badges</h1>
+        <p class="lead">See the badges you've earned for your eco-friendly actions!</p>
+    </div>
+</div>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="eco-container p-4">
+            <div class="row">
+                {% for badge in badges %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <span style="font-size:2rem;">{{ badge.emoji }}</span>
+                            <h5 class="card-title mt-2">{{ badge.name }}</h5>
+                            <p class="card-text">{{ badge.description }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

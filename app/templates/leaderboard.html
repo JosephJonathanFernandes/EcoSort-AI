@@ -55,9 +55,10 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <span class="badge bg-secondary text-white me-2">{{ user.badges }}</span>
                                         <div>
-                                            {% for i in range(min(user.badges, 3)) %}
-                                            <i class="fas fa-medal text-secondary"></i>
-                                            {% endfor %}
+                                                {% set badge_count = 3 if user.badges > 3 else user.badges %}
+                                                {% for i in range(badge_count) %}
+                                                <i class="fas fa-medal text-secondary"></i>
+                                                {% endfor %}
                                             {% if user.badges > 3 %}
                                             <span class="ms-1 text-muted">+{{ user.badges - 3 }}</span>
                                             {% endif %}
