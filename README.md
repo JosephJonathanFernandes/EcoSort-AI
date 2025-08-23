@@ -58,7 +58,6 @@ waste-segregation-ai/
 ## ⚡ Getting Started
 
 ### 1. Clone Repo
- ```bash
 - git clone https://github.com/JosephJonathanFernandes/EcoSort-AI.git
 - cd waste-segregation-ai
 
