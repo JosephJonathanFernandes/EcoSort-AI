@@ -52,6 +52,19 @@ Gamification, instant feedback, and SDG alignment make it perfect for hackathons
 
 ---
 
+## 🌐 Public Repository
+
+[GitHub Repository – EcoSort-AI](https://github.com/JosephJonathanFernandes/EcoSort-AI)
+
+- Includes:  
+  - 📖 Clear README with setup & usage instructions  
+  - 🐍 All source code (.py files, Jupyter notebooks)  
+  - 📦 requirements.txt listing all dependencies  
+  - 📁 Dataset file or [Dataset Link](https://github.com/garythung/trashnet)  
+  - 🎬 [Video Presentation (YouTube)](https://youtu.be/your_video_id)
+
+---
+
 ## 🔗 Quick Links
 
 - [Live Demo](https://yourapp.onrender.com)
