@@ -7,6 +7,38 @@ __pycache__/
 venv/
 env/
 .venv/
+python-env/
+
+# Environment and config
+.env
+.env.local
+.env.*.local
+config/*.secret
+config/*.private
+
+# Secret files
+*.secret
+*.key
+*.pem
+*.crt
+*.cert
+*.pfx
+
+# API keys and credentials
+*.api_key
+*.credential
+*.token
+
+# Scripts outputs
+scripts/*.log
+scripts/*.tmp
+scripts/*.out
+scripts/*.err
+
+# Secret scanning exclusions (for GitGuardian etc)
+.ggshield/
+.gitguardian/
+.gitleaks/
 
 # Model files and datasets
 model/*.h5
@@ -20,20 +52,112 @@ model/*.pt
 *.zip
 *.tar
 *.gz
+*.hdf5
+*.npz
+*.npy
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
 
 # OS files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
 # IDE/project settings
 .vscode/
 .idea/
 *.iml
+*.swp
+*.swo
+*.bak
+*.tmp
 
-# Logs
-*.log
-
-# Deployment/Build
+# Build and dependency files
 *.egg-info/
 dist/
 build/
+*.egg
+*.whl
+
+# Python specific
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+
+# Logs and runtime data
+*.log
+*.log.*
+log/
+logs/
+*.out
+*.err
+*.pid
+*.lock
+*.tmp
+
+# Test and coverage
+*.cov
+.coverage
+coverage/
+*.cover
+*.nyc_output
+
+# Security and audit
+*.audit
+*.scan
+*.report
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# Mac and Linux specific
+*.Trashes
+*.fseventsd
+*.Spotlight-V100
+*.TemporaryItems
+*.DocumentRevisions-V100
+*.MobileBackups
+*.Downloads
+*.Trash
+
+# Windows specific
+~$*
+*.lnk
+*.url
+
+# JetBrains
+.idea/
+*.ipr
+*.iws
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Node.js (if used)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+*.docker
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.circleci/
+.travis.yml
+
+# Add this line to ensure .env files are never committed
+!.env.example

@@ -1,0 +1,110 @@
+# Pre-commit hooks for Waste Segregation AI
+# Ensures code quality and security before commits
+
+repos:
+  # General hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+      - id: end-of-file-fixer
+        name: Fix end of files
+      - id: check-yaml
+        name: Validate YAML files
+      - id: check-added-large-files
+        name: Check for large files
+        args: ['--maxkb=500']
+      - id: check-merge-conflict
+        name: Check for merge conflicts
+      - id: detect-private-key
+        name: Detect private keys
+
+  # Python specific hooks
+  - repo: https://github.com/psf/black
+    rev: 23.9.1
+    hooks:
+      - id: black
+        name: Black code formatter
+        language_version: python3
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 6.1.0
+    hooks:
+      - id: flake8
+        name: Flake8 linting
+        args: ['--max-line-length=88', '--extend-ignore=E203']
+
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        name: Import sorting
+        args: ['--profile', 'black']
+
+  - repo: https://github.com/PyCQA/pylint
+    rev: v3.0.1
+    hooks:
+      - id: pylint
+        name: Pylint analysis
+        args: ['--disable=all', '--enable=F,E', '--max-line-length=88']
+
+  # Security hooks
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        name: Detect secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: '.env.example|.gitignore'
+
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: v1.10.0
+    hooks:
+      - id: python-check-blanket-noqa
+        name: Check blanket noqa
+      - id: python-check-mock-methods
+        name: Check mock methods
+      - id: python-no-eval
+        name: No eval() usage
+      - id: python-no-log-warn
+        name: No log.warn usage
+
+  # Documentation hooks
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.5.1
+    hooks:
+      - id: mypy
+        name: Type checking
+        args: ['--ignore-missing-imports', '--disallow-untyped-defs']
+
+  # Git hooks
+  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: v9.1.2
+    hooks:
+      - id: commitlint
+        name: Commit message linting
+        stages: [commit-msg]
+        additional_dependencies: ['@commitlint/config-conventional']
+
+  # Custom hooks
+  - repo: local
+    hooks:
+      - id: run-unit-tests
+        name: Run unit tests
+        entry: python scripts/run_tests.py --coverage
+        language: system
+        pass_filenames: false
+        stages: [push]
+
+      - id: check-requirements
+        name: Check requirements
+        entry: bash -c 'pip freeze > requirements.txt && git add requirements.txt'
+        language: system
+        pass_filenames: false
+        stages: [manual]
+
+# Configuration for all hooks
+default_stages: [commit]
+default_language_version:
+  python: python3
